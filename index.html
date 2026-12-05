@@ -48,6 +48,14 @@ details[open] summary i{transform:rotate(180deg)}
 {"@type":"Question","name":"Özel karışım gaz talep edebilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Evet. İstediğiniz bileşen, konsantrasyon, tüp hacmi ve tolerans bilgisiyle teklif isteyebilirsiniz."}},
 {"@type":"Question","name":"Hangi illere teslimat yapıyorsunuz?","acceptedAnswer":{"@type":"Answer","text":"Ankara merkezliyiz; Ankara ve çevre illere ADR uygunluğu olan araçlarla teslimat yapıyoruz."}}]}]}
 </script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QY5X45TX06"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QY5X45TX06');
+</script>
 </head>
 <body class="font-sans bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
 
@@ -320,6 +328,25 @@ details[open] summary i{transform:rotate(180deg)}
 const btn=document.getElementById('mobile-menu-btn'),menu=document.getElementById('mobile-menu');
 btn.addEventListener('click',()=>menu.classList.toggle('hidden'));
 menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.add('hidden')));
+</script>
+<!-- GA4: teklif talebi ve iletişim tıklamalarını say -->
+<script>
+(function(){
+  function ev(name, params){ if (typeof gtag === 'function') gtag('event', name, Object.assign({transport_type:'beacon'}, params||{})); }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('wa.me') !== -1) ev('whatsapp_tikla', {link_url: href.split('?')[0]});
+    else if (href.indexOf('tel:') === 0) ev('telefon_tikla');
+    else if (href.indexOf('mailto:') === 0) ev('eposta_tikla');
+  });
+  var f = document.querySelector('form[action*="formspree"]');
+  if (f) f.addEventListener('submit', function(){
+    var u = f.querySelector('[name="Urun"]');
+    ev('generate_lead', {form_name: 'teklif_formu', urun: u ? u.value : ''});
+  });
+})();
 </script>
 </body>
 </html>

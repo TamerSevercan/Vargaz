@@ -71,7 +71,7 @@ details[open] summary i{transform:rotate(180deg)}
 </a>
 <nav class="hidden md:flex items-center space-x-6" aria-label="Ana menü">
 <a href="#sektorler" class="text-sm font-semibold text-slate-700 hover:text-[#3b66c4]">Sektörler</a>
-<a href="#kalibrasyon" class="text-sm font-semibold text-slate-700 hover:text-[#3b66c4]">Kalibrasyon Gazları</a>
+<a href="/urunler/kalibrasyon-gazi/#olusturucu" class="text-sm font-semibold text-slate-700 hover:text-[#3b66c4]">Kalibrasyon Gazları</a>
 <a href="#urunler" class="text-sm font-semibold text-slate-700 hover:text-[#3b66c4]">Ürünler</a>
 <a href="/hizmetler/" class="text-sm font-semibold text-slate-700 hover:text-[#3b66c4]">Hizmetler</a>
 <a href="/rehber/" class="text-sm font-semibold text-slate-700 hover:text-[#3b66c4]">Rehber</a>
@@ -90,7 +90,7 @@ details[open] summary i{transform:rotate(180deg)}
 <a href="#gida" class="block py-2">Gıda Gazları</a>
 <a href="#cam" class="block py-2">Cam Sanayi Gazları</a>
 <a href="#elektronik" class="block py-2">Elektronik Gazları</a>
-<a href="#kalibrasyon" class="block py-2">Kalibrasyon Gazları</a>
+<a href="/urunler/kalibrasyon-gazi/#olusturucu" class="block py-2">Kalibrasyon Gazları</a>
 <a href="#urunler" class="block py-2">Ürünler</a>
 <a href="/hizmetler/gaz-tesisati/" class="block py-2">Gaz Tesisatı</a>
 <a href="/hizmetler/gaz-ekipmanlari/" class="block py-2">Gaz Ekipmanları</a>
@@ -195,16 +195,16 @@ details[open] summary i{transform:rotate(180deg)}
 <div class="text-center mb-10">
 <h2 class="text-xs font-bold text-amber-400 uppercase tracking-widest mb-2">Kalibrasyon Gazları</h2>
 <h3 class="text-3xl md:text-4xl font-extrabold border-l-4 border-amber-400 pl-4">Analizör Kalibrasyonu İçin Karışım Gazlar</h3>
-<p class="text-slate-400 mt-3">Bileşen, konsantrasyon, tüp hacmi ve tolerans bilgisini iletin; size uygun karışımı teklif edelim.</p>
+<p class="text-slate-400 mt-3">Uygulamanızı seçin, bileşenleri ve oranları tek tek belirleyerek karışımınızı oluşturun; size uygun karışımı teklif edelim.</p>
 </div>
 <div class="overflow-x-auto rounded-2xl border border-slate-700">
 <table class="w-full text-sm text-left">
 <caption class="sr-only">Kalibrasyon gazı uygulama alanları</caption>
 <thead class="bg-slate-800 text-slate-300"><tr><th class="p-4">Uygulama</th><th class="p-4">Tipik Bileşenler</th><th class="p-4">Denge Gazı</th></tr></thead>
 <tbody class="divide-y divide-slate-800 text-slate-200">
-<tr><td class="p-4">Baca gazı emisyon analizörü</td><td class="p-4">SO₂, NO, NO₂, CO, CO₂, O₂</td><td class="p-4">N₂</td></tr>
-<tr><td class="p-4">Egzoz gazı analizörü</td><td class="p-4">CO, CO₂, C₃H₈ (HC), NO, O₂</td><td class="p-4">N₂</td></tr>
-<tr><td class="p-4">Yanıcı gaz ve LEL dedektörü</td><td class="p-4">CH₄, H₂, CO, H₂S</td><td class="p-4">Kuru hava / N₂</td></tr>
+<tr><td class="p-4"><a href="/urunler/baca-gazi-kalibrasyon-gazi/#olusturucu" class="underline hover:text-amber-300">Baca gazı emisyon analizörü</a></td><td class="p-4">SO₂, NO, NO₂, CO, CO₂, O₂</td><td class="p-4">N₂</td></tr>
+<tr><td class="p-4"><a href="/urunler/egzoz-gazi-analizoru-kalibrasyon-gazi/#olusturucu" class="underline hover:text-amber-300">Egzoz gazı analizörü</a></td><td class="p-4">CO, CO₂, C₃H₈ (HC), NO, O₂</td><td class="p-4">N₂</td></tr>
+<tr><td class="p-4"><a href="/urunler/yanici-gaz-dedektor-kalibrasyon-gazi/#olusturucu" class="underline hover:text-amber-300">Yanıcı gaz ve LEL dedektörü</a></td><td class="p-4">CH₄, H₂, CO, H₂S</td><td class="p-4">Kuru hava / N₂</td></tr>
 <tr><td class="p-4">Laboratuvar GC kalibrasyonu</td><td class="p-4">Hidrokarbon ve çok bileşenli karışımlar</td><td class="p-4">He / N₂</td></tr>
 <tr><td class="p-4">Gıda ve MAP kalite kontrol</td><td class="p-4">CO₂, O₂</td><td class="p-4">N₂</td></tr>
 </tbody></table></div>
@@ -275,6 +275,7 @@ details[open] summary i{transform:rotate(180deg)}
     if (kaydir) document.getElementById('grup-' + k).scrollIntoView({behavior: 'smooth', block: 'start'});
   }
   b.forEach(function (x) { x.addEventListener('click', function () { sec(x.getAttribute('data-sekme')); if (history.replaceState) history.replaceState(null, '', '#grup-' + x.getAttribute('data-sekme')); }); });
+  window.addEventListener('hashchange', function () { var h = location.hash.match(/^#grup-(\w+)/); if (h && document.getElementById('grup-' + h[1])) sec(h[1], true); });
   var m = location.hash.match(/^#grup-(\w+)/);
   sec(m && document.getElementById('grup-' + m[1]) ? m[1] : 'kalibrasyon', !!m);
 })();

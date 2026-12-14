@@ -152,6 +152,7 @@ details[open] summary i{transform:rotate(180deg)}
     if (kaydir) document.getElementById('grup-' + k).scrollIntoView({behavior: 'smooth', block: 'start'});
   }
   b.forEach(function (x) { x.addEventListener('click', function () { sec(x.getAttribute('data-sekme')); if (history.replaceState) history.replaceState(null, '', '#grup-' + x.getAttribute('data-sekme')); }); });
+  window.addEventListener('hashchange', function () { var h = location.hash.match(/^#grup-(\w+)/); if (h && document.getElementById('grup-' + h[1])) sec(h[1], true); });
   var m = location.hash.match(/^#grup-(\w+)/);
   sec(m && document.getElementById('grup-' + m[1]) ? m[1] : 'kalibrasyon', !!m);
 })();

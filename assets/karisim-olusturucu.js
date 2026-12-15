@@ -116,7 +116,7 @@
     });
     var diger = $('#koDiger').value.trim(); if (diger) parca.push(diger);
     dokunuldu = parca.length > 0;
-    var ad = dokunuldu ? 'Ö.K. (' + parca.join(' + ') + ' + Bal. ' + denge + ')' : '—';
+    var ad = dokunuldu ? parca.join(' + ') + ' + Bal. ' + denge : '—';
     var kalan = 100 - top, w = $('#koUyari'), uy = [];
     $('#koDengeOran').textContent = dokunuldu ? '%' + tr(kalan) : '—';
     if (kalan <= 0) uy.push('Bileşenlerin toplamı %100\'ü geçiyor; değerleri kontrol edin (%1 = 10.000 ppm).');

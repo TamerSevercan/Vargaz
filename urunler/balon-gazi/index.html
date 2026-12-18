@@ -42,6 +42,7 @@ details[open] summary i{transform:rotate(180deg)}
   function gtag(){dataLayer.push(arguments);}
   gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
   try { if (localStorage.getItem('vg_cerez') === 'kabul') gtag('consent', 'update', {analytics_storage: 'granted'}); } catch (e) {}
+  try { var ic = new URLSearchParams(location.search).get('ic'); if (ic === '1') localStorage.setItem('vg_ic', '1'); if (ic === '0') localStorage.removeItem('vg_ic'); if (localStorage.getItem('vg_ic') === '1') gtag('set', {traffic_type: 'internal'}); } catch (e) {}
   gtag('js', new Date());
   gtag('config', 'G-QY5X45TX06');
 </script>

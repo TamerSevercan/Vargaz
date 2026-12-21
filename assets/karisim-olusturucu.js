@@ -8,7 +8,6 @@
   if (!kok) return;
   var A;
   try { A = JSON.parse(kok.getAttribute('data-karisim')); } catch (e) { return; }
-  var WA = '905309784197';
 
   // [anahtar, ERP formülü, Türkçe ad, varsayılan birim, grup]
   var GAZ = [
@@ -68,7 +67,7 @@
     '<div class="text-xs font-bold uppercase tracking-widest text-amber-400 mb-2">Karışımınız</div><div id="koOzet" class="text-lg font-bold leading-snug break-words">—</div>' +
     '<div id="koOzetAlt" class="text-sm text-slate-300 mt-2"></div><div id="koUyari" class="hidden text-sm mt-3 p-3 rounded-lg bg-red-500/20 text-red-100"></div>' +
     '<div class="mt-5 flex flex-col gap-2"><a href="#teklif" class="inline-flex justify-center items-center px-5 py-3 rounded-xl font-bold bg-[#3b66c4] hover:bg-blue-600">Bu karışım için fiyat iste <i class="fa-solid fa-arrow-down ml-2 text-sm"></i></a>' +
-    '<a id="koWa" href="https://wa.me/' + WA + '" target="_blank" rel="noopener" class="inline-flex justify-center items-center px-5 py-3 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-500"><i class="fa-brands fa-whatsapp mr-2"></i> WhatsApp ile gönder</a></div>' +
+    '</div>' +
     '<p class="text-xs text-slate-400 mt-4">%1 = 10.000 ppm. Denge gazı oranı girdiğiniz değerlere göre hesaplanır.</p></div></div></div>';
   kok.innerHTML = h;
 
@@ -135,7 +134,6 @@
       if (fUrun) fUrun.value = ad + (tup ? ' ' + tup : '');
       if (fMiktar) fMiktar.value = miktar;
     } else if (fUrun) fUrun.value = urunVars;
-    $('#koWa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Merhaba, ' + (A.urun || urunVars) + ' için fiyat almak istiyorum.' + (dokunuldu ? '\n' + son.detay.slice(1).join('\n') : ''));
   }
 
   $('#koEkle').addEventListener('click', function () { var d = satirEkle(); d.querySelector('.ko-gaz').focus(); hesapla(); });

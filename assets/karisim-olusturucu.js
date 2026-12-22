@@ -80,6 +80,13 @@
   var fUrun = form && form.querySelector('[name="Urun"]'), fMiktar = form && form.querySelector('[name="Miktar"]'), fMesaj = form && form.querySelector('[name="Mesaj"]');
   var fNot = fMesaj && fMesaj.tagName === 'TEXTAREA' ? fMesaj : document.getElementById('u5');
   var fOzet = document.getElementById('formOzet');
+  if (form && !fOzet) {   // Sayfada özet kutusu yoksa formun başına ekle: seçilen karışım "fiyat iste" bölümünde görünsün
+    var kutu = document.createElement('div');
+    kutu.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm';
+    kutu.innerHTML = '<div class="text-xs font-bold uppercase text-slate-500 mb-1">Talep edilen karışım</div><div id="formOzet" class="font-semibold text-slate-900">—</div><a href="#olusturucu" class="text-xs text-[#3b66c4] underline">Değiştir</a>';
+    form.insertBefore(kutu, form.firstChild);
+    fOzet = kutu.querySelector('#formOzet');
+  }
   var urunVars = fUrun ? fUrun.value : (A.urun || ''), son = { detay: [] }, dokunuldu = false;
 
   function satirEkle(k, v, u) {

@@ -156,7 +156,7 @@
   ['#koDenge', '#koDiger', '#koTup', '#koAdet', '#koCihaz', '#koSert', '#koReg', '#koTes'].forEach(function (s) { var el = $(s); el.addEventListener('input', hesapla); el.addEventListener('change', hesapla); });
   kok.querySelectorAll('.ko-orn').forEach(function (b) {
     b.addEventListener('click', function () {
-      satirlar.innerHTML = ''; $('#koDiger').value = '';
+      satirlar.innerHTML = ''; $('#koDiger').value = ''; $('#koDenge').value = A.denge || 'N2';
       var d = b.getAttribute('data-orn');
       if (d !== 'bos') d.split(';').forEach(function (p) {
         var m = p.match(/^(\w+)=([\d.,]+)(%|ppm)$/);

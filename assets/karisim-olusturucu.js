@@ -49,7 +49,7 @@
     gida: { ad: 'Gıda / MAP', urun: 'Gıda ve MAP kalite kontrol gazı', sik: ['co2', 'o2'], ornek: [] }
   };
   var G = {}; GAZ.forEach(function (g) { G[g[0]] = g; });
-  var DENGE = [['N2', 'Azot (N₂)'], ['Kuru Hava', 'Kuru hava']];
+  var DENGE = [['N2', 'Azot (N₂)'], ['Ar', 'Argon (Ar)'], ['He', 'Helyum (He)'], ['Kuru Hava', 'Kuru hava']];
   var ALT = function (s) { return s.replace(/(\d)/g, function (d) { return '₀₁₂₃₄₅₆₇₈₉'[d]; }); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var inp = 'w-full px-3 py-2.5 rounded-lg border border-slate-300 focus:border-[#3b66c4] outline-none text-sm';
@@ -157,6 +157,7 @@
     if (kalan <= 0) uy.push('Bileşenlerin toplamı %100\'ü geçiyor; değerleri kontrol edin (%1 = 10.000 ppm).');
     if (eksik) uy.push('Bir satırda bileşen veya değer eksik: tamamlayın ya da satırı kaldırın.');
     if (cift) uy.push('Aynı bileşen birden fazla satırda seçilmiş.');
+    if (gor[denge.toLowerCase()]) uy.push('Denge gazı ayrıca bileşen olarak da seçilmiş; birini değiştirin.');
     if (denge === 'Kuru Hava' && o2) uy.push('Kuru hava yaklaşık %20,9 O₂ içerir; O₂ değerini buna göre kontrol edin.');
     w.innerHTML = uy.map(esc).join('<br>'); w.classList.toggle('hidden', !uy.length);
     var tup = $('#koTup').value, adet = Math.max(1, parseInt($('#koAdet').value, 10) || 1);

@@ -1,6 +1,8 @@
-/* VARGAZ karışım oluşturucu
- * Sayfada: <div data-karisim='{"urun":"…","sik":["co","so2",…],"ornek":[["etiket","co=50ppm;o2=18%;denge=Kuru Hava"],…]}'></div>
+/* VARGAZ karışım oluşturucu (tek ortak sayfa: /urunler/ozel-gaz-karisimi/)
+ * Sayfada: <div data-karisim='{"urun":"…","sik":["co","so2",…]}'></div>
  * Başta satır yoktur; müşteri "Bileşen ekle" ile geniş gaz listesinden istediği kadar satır açar (2 de olabilir 15 de).
+ * Kullanım alanı seçimi isteğe bağlıdır; seçilince o alanda sık istenen karışımlar önerilir (UYGULAMA tablosu).
+ * Diğer sayfalardan hazır açma: ?uygulama=baca · ?uygulama=baca&ornek=0 · ?gaz=so2,no,co  (sonuna #olusturucu)
  * Seçilen karışım sayfanın teklif formuna (data-erp-form) Urun / Miktar / Mesaj olarak yazılır.
  */
 (function () {
@@ -24,39 +26,65 @@
     ['n2', 'N2', 'Azot', '%', 'Diğer gazlar'], ['ne', 'Ne', 'Neon', '%', 'Diğer gazlar'], ['kr', 'Kr', 'Kripton', 'ppm', 'Diğer gazlar'],
     ['xe', 'Xe', 'Ksenon', 'ppm', 'Diğer gazlar'], ['sf6', 'SF6', 'Sülfür hekzaflorür', 'ppm', 'Diğer gazlar']
   ];
+  // Kullanım alanları: ad (düğme), urun (talebe yazılan ad), sik (hızlı ekle), ornek ([etiket, tarif]), tup (varsayılan tüp).
+  // Ürün sayfalarındaki ?ornek=N bağlantıları bu sırayı kullanır; örnek eklerken sona ekleyin.
+  var UYGULAMA = {
+    baca: { ad: 'Baca gazı ölçümü', urun: 'Baca gazı emisyon kalibrasyon gazı', sik: ['so2', 'no', 'no2', 'co', 'co2', 'o2'],
+      ornek: [['500 ppm SO₂ · 500 ppm NO · 500 ppm CO', 'so2=500ppm;no=500ppm;co=500ppm'], ['%10 CO₂ · %8 O₂', 'co2=10%;o2=8%'], ['Tek bileşen: 250 ppm NO₂', 'no2=250ppm']] },
+    seos: { ad: 'SEÖS (sürekli emisyon)', urun: 'SEÖS kalibrasyon gazı', sik: ['so2', 'no', 'no2', 'co', 'co2', 'o2', 'nh3', 'hcl', 'n2o', 'ch4'],
+      ornek: [['Linyit santrali: 2500 ppm SO₂ · 800 ppm NO · 200 ppm CO', 'so2=2500ppm;no=800ppm;co=200ppm'], ['%15 CO₂ · %10 O₂', 'co2=15%;o2=10%'], ['DeNOx amonyak kaçağı: 20 ppm NH₃', 'nh3=20ppm']] },
+    egzoz: { ad: 'Egzoz analizörü', urun: 'Egzoz gazı analizörü kalibrasyon gazı', sik: ['co', 'co2', 'c3h8', 'nc6', 'ch4', 'o2', 'no', 'no2'],
+      ornek: [['%3,5 CO · %14 CO₂ · 2000 ppm C₃H₈', 'co=3,5%;co2=14%;c3h8=2000ppm'], ['%3,5 CO · %7 CO₂ · 3000 ppm C₃H₈', 'co=3,5%;co2=7%;c3h8=3000ppm'], ['%0,5 CO · %6 CO₂ · 200 ppm C₃H₈', 'co=0,5%;co2=6%;c3h8=200ppm']] },
+    dedektor: { ad: 'Gaz dedektörü', urun: 'Yanıcı gaz / çoklu gaz dedektörü kalibrasyon gazı', sik: ['ch4', 'c3h8', 'co', 'h2s', 'o2', 'h2'], tup: '1,6 L (disposable)',
+      ornek: [['4 gaz: %2,5 CH₄ · 50 ppm CO · 25 ppm H₂S · %18 O₂', 'ch4=2,5%;co=50ppm;h2s=25ppm;o2=18%'], ['%2,5 CH₄ (%50 LEL) · Kuru hava', 'ch4=2,5%;denge=Kuru Hava'], ['%0,85 C₃H₈ (%50 LEL) · Kuru hava', 'c3h8=0,85%;denge=Kuru Hava']] },
+    h2s: { ad: 'H₂S ölçümü', urun: 'H₂S kalibrasyon gazı', sik: ['h2s', 'ch4', 'co', 'o2'], tup: '1,6 L (disposable)',
+      ornek: [['25 ppm H₂S', 'h2s=25ppm'], ['50 ppm H₂S', 'h2s=50ppm'], ['60 ppm H₂S', 'h2s=60ppm']] },
+    mudlogging: { ad: 'Mud logging / petrol sahası', urun: 'Mud logging kalibrasyon gazı', sik: ['ch4', 'c2h6', 'c3h8', 'ic4', 'nc4', 'h2s', 'co2'],
+      ornek: [['C1–C4 her biri %1', 'ch4=1%;c2h6=1%;c3h8=1%;ic4=1%;nc4=1%'], ['50 ppm H₂S', 'h2s=50ppm'], ['%5 CO₂', 'co2=5%']] },
+    hava: { ad: 'Hava kalitesi', urun: 'Hava kalitesi ölçüm kalibrasyon gazı', sik: ['so2', 'no', 'no2', 'co', 'ch4'],
+      ornek: [['50 ppm SO₂ · 50 ppm NO · 50 ppm CO', 'so2=50ppm;no=50ppm;co=50ppm'], ['Tek bileşen: 40 ppm NO₂', 'no2=40ppm']] },
+    lab: { ad: 'Laboratuvar / GC', urun: 'Laboratuvar GC kalibrasyon gazı', sik: ['ch4', 'c2h6', 'c3h8', 'ic4', 'nc4', 'co', 'co2', 'h2'], ornek: [] },
+    ivf: { ad: 'İnkübatör / hücre kültürü', urun: 'İnkübatör gaz karışımı', sik: ['co2', 'o2'],
+      ornek: [['%6 CO₂ · %5 O₂', 'co2=6%;o2=5%'], ['%6 CO₂', 'co2=6%'], ['%5 CO₂ · %5 O₂', 'co2=5%;o2=5%']] },
+    gida: { ad: 'Gıda / MAP', urun: 'Gıda ve MAP kalite kontrol gazı', sik: ['co2', 'o2'], ornek: [] }
+  };
   var G = {}; GAZ.forEach(function (g) { G[g[0]] = g; });
   var DENGE = [['N2', 'Azot (N₂)'], ['Kuru Hava', 'Kuru hava']];
   var ALT = function (s) { return s.replace(/(\d)/g, function (d) { return '₀₁₂₃₄₅₆₇₈₉'[d]; }); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var inp = 'w-full px-3 py-2.5 rounded-lg border border-slate-300 focus:border-[#3b66c4] outline-none text-sm';
   var sec = function (id, ops) { return '<select id="' + id + '" class="' + inp + '" style="background:#fff">' + ops.map(function (o) { return typeof o === 'string' ? '<option>' + o + '</option>' : '<option value="' + o[0] + '"' + (o[2] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>'; };
-  var sik = (A.sik || []).filter(function (k) { return G[k]; });
+  var genelSik = (A.sik || []).filter(function (k) { return G[k]; });
+  var chip = 'px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs md:text-sm font-semibold text-slate-700 hover:border-[#3b66c4] hover:text-[#3b66c4]';
 
-  // Gaz seçim listesi: önce bu sayfada sık kullanılanlar, sonra gruplar
-  var gazOps = '<option value="">Bileşen seçin…</option>';
-  if (sik.length) gazOps += '<optgroup label="Bu uygulamada sık kullanılanlar">' + sik.map(function (k) { return '<option value="' + k + '">' + esc(G[k][2]) + ' (' + ALT(G[k][1]) + ')</option>'; }).join('') + '</optgroup>';
+  // Gaz seçim listesi: önce sık kullanılanlar, sonra gruplar
   var gruplar = []; GAZ.forEach(function (g) { if (gruplar.indexOf(g[4]) < 0) gruplar.push(g[4]); });
-  gruplar.forEach(function (gr) {
-    gazOps += '<optgroup label="' + gr + '">' + GAZ.filter(function (g) { return g[4] === gr && sik.indexOf(g[0]) < 0; }).map(function (g) { return '<option value="' + g[0] + '">' + esc(g[2]) + ' (' + ALT(g[1]) + ')</option>'; }).join('') + '</optgroup>';
-  });
+  function gazListesi(sik) {
+    var op = function (k) { return '<option value="' + k + '">' + esc(G[k][2]) + ' (' + ALT(G[k][1]) + ')</option>'; };
+    return '<option value="">Bileşen seçin…</option>' + (sik.length ? '<optgroup label="Sık kullanılanlar">' + sik.map(op).join('') + '</optgroup>' : '') +
+      gruplar.map(function (gr) {
+        var ic = GAZ.filter(function (g) { return g[4] === gr && sik.indexOf(g[0]) < 0; }).map(function (g) { return op(g[0]); }).join('');
+        return ic ? '<optgroup label="' + gr + '">' + ic + '</optgroup>' : '';
+      }).join('');
+  }
+  var gazOps = gazListesi(genelSik);
 
   var h = '';
-  if (A.ornek && A.ornek.length) {
-    h += '<div class="mb-5"><div class="text-xs font-bold uppercase text-slate-500 mb-2">Örnek karışımlarla başlayın</div><div class="flex flex-wrap gap-2">';
-    A.ornek.forEach(function (o) { h += '<button type="button" data-orn="' + esc(o[1]) + '" class="ko-orn px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs md:text-sm font-semibold text-slate-700 hover:border-[#3b66c4] hover:text-[#3b66c4]">' + esc(o[0]) + '</button>'; });
-    h += '<button type="button" data-orn="bos" class="ko-orn px-3 py-2 rounded-lg border border-dashed border-slate-300 bg-white text-xs md:text-sm font-semibold text-slate-500 hover:border-[#3b66c4]">Temizle</button></div></div>';
-  }
+  h += '<div class="mb-5 bg-white rounded-2xl border border-slate-200 p-5"><div class="text-sm font-bold text-slate-900">Öneri ister misiniz? <span class="font-normal text-slate-500">Kullanım alanınızı seçin, sık istenen karışımları gösterelim (isteğe bağlı).</span></div>' +
+    '<div class="flex flex-wrap gap-2 mt-3" role="group" aria-label="Kullanım alanı">' + Object.keys(UYGULAMA).map(function (k) { return '<button type="button" data-uyg="' + k + '" aria-pressed="false" class="' + chip + '">' + esc(UYGULAMA[k].ad) + '</button>'; }).join('') + '</div>' +
+    '<div id="koOneri" class="hidden mt-4 pt-4 border-t border-slate-100" aria-live="polite"></div></div>';
   h += '<div class="grid md:grid-cols-5 gap-6"><div class="md:col-span-3 bg-white rounded-2xl border border-slate-200 p-5">';
   h += '<div class="text-xs font-bold uppercase text-slate-500 mb-2">1 · Bileşenler ve oranlar</div>';
   h += '<p id="koBos" class="text-sm text-slate-500">Henüz bileşen eklenmedi. "Bileşen ekle" ile listeden seçin; istediğiniz kadar ekleyebilirsiniz.</p>';
   h += '<div id="koSatirlar"></div>';
   h += '<button type="button" id="koEkle" class="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-dashed border-[#3b66c4] text-sm font-semibold text-[#3b66c4] hover:bg-blue-50"><i class="fa-solid fa-plus"></i> Bileşen ekle</button>';
-  if (sik.length) h += '<div class="mt-3 flex flex-wrap items-center gap-1.5 text-xs"><span class="text-slate-500 mr-1">Hızlı ekle:</span>' + sik.map(function (k) { return '<button type="button" data-hizli="' + k + '" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-blue-50 hover:text-[#3b66c4] font-semibold text-slate-700">+ ' + ALT(G[k][1]) + '</button>'; }).join('') + '</div>';
+  h += '<button type="button" id="koTemizle" class="hidden mt-3 ml-2 px-3 py-2 text-sm font-semibold text-slate-500 hover:text-red-600">Temizle</button>';
+  h += '<div id="koHizli" class="mt-3 flex flex-wrap items-center gap-1.5 text-xs"></div>';
   h += '<div class="grid grid-cols-12 gap-2 items-center py-2 mt-4 border-t border-slate-100"><label for="koDenge" class="col-span-6 md:col-span-5 text-sm font-semibold text-slate-800">Denge (balans) gazı</label>' +
-    '<div class="col-span-6 md:col-span-7 flex items-center gap-2">' + sec('koDenge', DENGE.map(function (d) { return [d[0], d[1], (A.denge || 'N2') === d[0]]; })) + '<span id="koDengeOran" class="text-sm text-slate-700 whitespace-nowrap">—</span></div></div>';
+    '<div class="col-span-6 md:col-span-7 flex items-center gap-2">' + sec('koDenge', DENGE.map(function (d) { return [d[0], d[1], d[0] === 'N2']; })) + '<span id="koDengeOran" class="text-sm text-slate-700 whitespace-nowrap">—</span></div></div>';
   h += '<div class="mt-2"><label for="koDiger" class="block text-xs font-bold uppercase text-slate-500 mb-1">Listede olmayan bileşen (isteğe bağlı)</label><input id="koDiger" type="text" placeholder="ör. 100 ppm metanol" class="' + inp + '"></div>';
   h += '<div class="text-xs font-bold uppercase text-slate-500 mt-6 mb-2">2 · Tüp ve adet</div><div class="grid grid-cols-2 gap-3">' +
-    '<div><label for="koTup" class="block text-xs text-slate-600 mb-1">Tüp hacmi</label>' + '<select id="koTup" class="' + inp + '" style="background:#fff">' + [['Tek kullanımlık (disposable)', ['0,85 L (disposable)', '1,6 L (disposable)']], ['Çelik tüp', ['10 L', '20 L', '40 L', '50 L']]].map(function (g) { return '<optgroup label="' + g[0] + '">' + g[1].map(function (t) { return '<option value="' + t + '"' + (t === (A.tupVars || '10 L') ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</optgroup>'; }).join('') + '<option value="">Bilmiyorum</option></select>' + '</div>' +
+    '<div><label for="koTup" class="block text-xs text-slate-600 mb-1">Tüp hacmi</label>' + '<select id="koTup" class="' + inp + '" style="background:#fff">' + [['Tek kullanımlık (disposable)', ['0,85 L (disposable)', '1,6 L (disposable)']], ['Çelik tüp', ['10 L', '20 L', '40 L', '50 L']]].map(function (g) { return '<optgroup label="' + g[0] + '">' + g[1].map(function (t) { return '<option value="' + t + '"' + (t === '10 L' ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</optgroup>'; }).join('') + '<option value="">Bilmiyorum</option></select>' + '</div>' +
     '<div><label for="koAdet" class="block text-xs text-slate-600 mb-1">Adet</label><input id="koAdet" type="number" min="1" value="1" class="' + inp + '"></div></div>';
   h += '<div class="text-xs font-bold uppercase text-slate-500 mt-6 mb-2">3 · Ek bilgiler</div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
     '<div><label for="koCihaz" class="block text-xs text-slate-600 mb-1">Cihaz / analizör marka-model</label><input id="koCihaz" type="text" placeholder="ör. marka, model" class="' + inp + '"></div>' +
@@ -87,7 +115,7 @@
     form.insertBefore(kutu, form.firstChild);
     fOzet = kutu.querySelector('#formOzet');
   }
-  var urunVars = fUrun ? fUrun.value : (A.urun || ''), son = { detay: [] }, dokunuldu = false;
+  var urunVars = fUrun ? fUrun.value : (A.urun || ''), son = { detay: [] }, dokunuldu = false, uygulama = '', tupSecildi = false;
 
   function satirEkle(k, v, u) {
     var d = document.createElement('div');
@@ -110,6 +138,7 @@
   function hesapla() {
     var parca = [], top = 0, eksik = false, cift = false, gor = {}, denge = $('#koDenge').value, o2 = false;
     $('#koBos').classList.toggle('hidden', satirlar.children.length > 0);
+    $('#koTemizle').classList.toggle('hidden', !satirlar.children.length);
     satirlar.querySelectorAll('.ko-satir').forEach(function (d) {
       var k = d.querySelector('.ko-gaz').value, vs = d.querySelector('.ko-deg').value, u = d.querySelector('.ko-bir').value;
       if (!k) { if (vs.trim()) eksik = true; return; }
@@ -133,9 +162,9 @@
     var tup = $('#koTup').value, adet = Math.max(1, parseInt($('#koAdet').value, 10) || 1);
     var miktar = adet + ' adet' + (tup ? ' × ' + tup + ' tüp' : ' (tüp hacmi belirtilmedi)');
     $('#koOzet').textContent = ad;
-    $('#koOzetAlt').textContent = miktar + ' · ' + $('#koSert').value + ' · ' + $('#koReg').value;
+    $('#koOzetAlt').textContent = miktar + ' · ' + $('#koSert').value + ($('#koReg').selectedIndex ? ' · Regülatör dahil' : '');
     if (fOzet) fOzet.textContent = dokunuldu ? ad + ' — ' + miktar : '—';
-    son.detay = [(A.urun || urunVars) + ' (web karışım oluşturucu)', 'Karışım: ' + ad, 'Denge gazı: ' + denge, 'Tüp: ' + (tup || 'bilmiyorum') + ' · Adet: ' + adet,
+    son.detay = [(uygulama ? UYGULAMA[uygulama].urun : A.urun || urunVars) + ' (web karışım oluşturucu)', 'Karışım: ' + ad, 'Denge gazı: ' + denge, 'Tüp: ' + (tup || 'bilmiyorum') + ' · Adet: ' + adet,
       'Cihaz: ' + ($('#koCihaz').value.trim() || '-'), 'Sertifika: ' + $('#koSert').value, 'Regülatör: ' + $('#koReg').value, 'Teslim: ' + $('#koTes').value];
     if (dokunuldu) {
       if (fUrun) fUrun.value = ad + (tup ? ' ' + tup : '');
@@ -144,31 +173,56 @@
   }
 
   $('#koEkle').addEventListener('click', function () { var d = satirEkle(); d.querySelector('.ko-gaz').focus(); hesapla(); });
-  kok.querySelectorAll('[data-hizli]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var k = b.getAttribute('data-hizli'), bos = null, var_ = null;
-      satirlar.querySelectorAll('.ko-satir').forEach(function (d) { var g = d.querySelector('.ko-gaz').value; if (g === k) var_ = d; if (!g && !bos) bos = d; });
-      var d = var_ || bos;
-      if (!d) d = satirEkle(k); else if (!var_) { d.querySelector('.ko-gaz').value = k; d.querySelector('.ko-bir').value = G[k][3]; }
-      d.querySelector('.ko-deg').focus(); hesapla();
-    });
-  });
-  ['#koDenge', '#koDiger', '#koTup', '#koAdet', '#koCihaz', '#koSert', '#koReg', '#koTes'].forEach(function (s) { var el = $(s); el.addEventListener('input', hesapla); el.addEventListener('change', hesapla); });
-  kok.querySelectorAll('.ko-orn').forEach(function (b) {
-    b.addEventListener('click', function () {
-      satirlar.innerHTML = ''; $('#koDiger').value = ''; $('#koDenge').value = A.denge || 'N2';
-      var d = b.getAttribute('data-orn');
-      if (d !== 'bos') d.split(';').forEach(function (p) {
-        var m = p.match(/^(\w+)=([\d.,]+)(%|ppm)$/);
-        if (m && G[m[1]]) satirEkle(m[1], m[2], m[3]);
-        var dn = p.match(/^denge=(.+)$/); if (dn) $('#koDenge').value = dn[1];
-      });
-      kok.querySelectorAll('.ko-orn').forEach(function (x) { x.classList.remove('border-[#3b66c4]', 'text-[#3b66c4]'); });
-      if (d !== 'bos') b.classList.add('border-[#3b66c4]', 'text-[#3b66c4]');
-      hesapla();
-    });
+  $('#koTemizle').addEventListener('click', function () { satirlar.innerHTML = ''; ornekIsaretle(null); hesapla(); });
+  $('#koTup').addEventListener('change', function () { tupSecildi = true; });
+
+  function hizliEkle(k) {
+    var bos = null, var_ = null;
+    satirlar.querySelectorAll('.ko-satir').forEach(function (d) { var g = d.querySelector('.ko-gaz').value; if (g === k) var_ = d; if (!g && !bos) bos = d; });
+    var d = var_ || bos;
+    if (!d) d = satirEkle(k); else if (!var_) { d.querySelector('.ko-gaz').value = k; d.querySelector('.ko-bir').value = G[k][3]; }
+    return d;
+  }
+  function hizliCiz(sik) {
+    $('#koHizli').innerHTML = '<span class="text-slate-500 mr-1">Hızlı ekle:</span>' + sik.map(function (k) { return '<button type="button" data-hizli="' + k + '" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-blue-50 hover:text-[#3b66c4] font-semibold text-slate-700">+ ' + ALT(G[k][1]) + '</button>'; }).join('');
+  }
+  $('#koHizli').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-hizli]'); if (!b) return;
+    hizliEkle(b.getAttribute('data-hizli')).querySelector('.ko-deg').focus(); hesapla();
   });
 
+  function isaretle(b, sec) { b.classList.toggle('border-[#3b66c4]', sec); b.classList.toggle('text-[#3b66c4]', sec); b.classList.toggle('bg-blue-50', sec); b.classList.toggle('bg-white', !sec); b.classList.toggle('border-slate-300', !sec); b.classList.toggle('text-slate-700', !sec); b.setAttribute('aria-pressed', sec ? 'true' : 'false'); }
+  function ornekIsaretle(secili) { kok.querySelectorAll('[data-orn]').forEach(function (x) { isaretle(x, x === secili); }); }
+  function ornekUygula(i) {
+    var o = uygulama && UYGULAMA[uygulama].ornek[i]; if (!o) return;
+    satirlar.innerHTML = ''; $('#koDiger').value = ''; $('#koDenge').value = 'N2';
+    o[1].split(';').forEach(function (p) {
+      var m = p.match(/^(\w+)=([\d.,]+)(%|ppm)$/);
+      if (m && G[m[1]]) satirEkle(m[1], m[2], m[3]);
+      var dn = p.match(/^denge=(.+)$/); if (dn) $('#koDenge').value = dn[1];
+    });
+    ornekIsaretle(kok.querySelector('[data-orn="' + i + '"]'));
+    hesapla();
+  }
+  $('#koOneri').addEventListener('click', function (e) { var b = e.target.closest('[data-orn]'); if (b) ornekUygula(+b.getAttribute('data-orn')); });
+
+  // Kullanım alanı yalnızca önerileri değiştirir; müşterinin girdiği satırlara dokunmaz.
+  function uygulamaSec(k) {
+    uygulama = Object.prototype.hasOwnProperty.call(UYGULAMA, k) ? k : '';
+    var u = UYGULAMA[uygulama], sik = u ? u.sik : genelSik, kutu = $('#koOneri');
+    kok.querySelectorAll('[data-uyg]').forEach(function (b) { isaretle(b, b.getAttribute('data-uyg') === uygulama); });
+    kutu.classList.toggle('hidden', !u);
+    kutu.innerHTML = !u ? '' : u.ornek.length
+      ? '<div class="text-xs font-bold uppercase text-slate-500 mb-2">Sık istenen karışımlar</div><div class="flex flex-wrap gap-2">' + u.ornek.map(function (o, i) { return '<button type="button" data-orn="' + i + '" aria-pressed="false" class="' + chip + '">' + esc(o[0]) + '</button>'; }).join('') + '</div><p class="text-xs text-slate-500 mt-2">Birini seçince aşağıya eklenir ve daha önce girdiğiniz bileşenlerin yerini alır; değerleri değiştirebilirsiniz.</p>'
+      : '<p class="text-sm text-slate-600">Bu alanda sık kullanılan gazlar aşağıdaki "Hızlı ekle" satırında: ' + sik.map(function (g) { return ALT(G[g][1]); }).join(', ') + '.</p>';
+    hizliCiz(sik);
+    gazOps = gazListesi(sik);
+    satirlar.querySelectorAll('.ko-gaz').forEach(function (s) { var v = s.value; s.innerHTML = gazOps; s.value = v; });
+    if (!tupSecildi) $('#koTup').value = (u && u.tup) || '10 L';
+    hesapla();
+  }
+  kok.querySelectorAll('[data-uyg]').forEach(function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-uyg'); uygulamaSec(k === uygulama ? '' : k); }); });
+  ['#koDenge', '#koDiger', '#koTup', '#koAdet', '#koCihaz', '#koSert', '#koReg', '#koTes'].forEach(function (s) { var el = $(s); el.addEventListener('input', hesapla); el.addEventListener('change', hesapla); });
   // Gönderimden hemen önce karışım bilgisini Mesaj alanına yaz (form betiğinden önce çalışır).
   if (form && fMesaj) document.addEventListener('submit', function (e) {
     if (e.target !== form) return;
@@ -178,5 +232,10 @@
     fMesaj.value = (dokunuldu ? son.detay.join('\n') : (A.urun || urunVars)) + (not ? '\n\nNot: ' + not : '');
   }, true);
 
+  // Diğer sayfalardan gelen seçim
+  var q = new URLSearchParams(location.search);
+  uygulamaSec(q.get('uygulama'));
+  if (q.get('ornek')) ornekUygula(+q.get('ornek'));
+  (q.get('gaz') || '').split(',').forEach(function (k) { if (G[k]) hizliEkle(k); });
   hesapla();
 })();

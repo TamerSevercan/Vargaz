@@ -19,7 +19,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=5">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -56,7 +56,7 @@ details[open] summary i{transform:rotate(180deg)}
 <a href="/" class="flex items-center py-1" aria-label="VARGAZ ana sayfa">
 <img src="/logo.png" alt="VARGAZ logosu" width="359" height="206" class="h-14 md:h-20 w-auto object-contain" style="mix-blend-mode:multiply">
 </a>
-<nav class="hidden md:flex items-center space-x-6" aria-label="Ana menü">
+<nav class="hidden lg:flex items-center space-x-4 xl:space-x-6" aria-label="Ana menü">
 <div class="relative group"><a href="/urunler/" class="text-sm font-semibold text-slate-700 hover:text-[#3b66c4] inline-flex items-center gap-1" aria-haspopup="true">Ürünler <i class="fa-solid fa-chevron-down text-[10px]"></i></a><div class="absolute left-0 top-full pt-3 hidden group-hover:block group-focus-within:block z-50"><div class="w-80 bg-white rounded-xl border border-slate-200 shadow-xl py-2"><a href="/urunler/#grup-kalibrasyon" class="flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#3b66c4]"><i class="fa-solid fa-gauge-high w-4 text-[#3b66c4]"></i>Kalibrasyon ve özel karışım gazları</a><a href="/urunler/#grup-saf" class="flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#3b66c4]"><i class="fa-solid fa-flask w-4 text-[#3b66c4]"></i>Yüksek saflıktaki gazlar</a><a href="/urunler/#grup-lab" class="flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#3b66c4]"><i class="fa-solid fa-microscope w-4 text-[#3b66c4]"></i>Laboratuvar ve yaşam bilimleri</a><a href="/urunler/#grup-balon" class="flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#3b66c4]"><i class="fa-solid fa-champagne-glasses w-4 text-[#3b66c4]"></i>Helyum ve balon gazı</a><a href="/urunler/#grup-tup" class="flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#3b66c4]"><i class="fa-solid fa-gas-pump w-4 text-[#3b66c4]"></i>Tüpler ve gaz ekipmanları</a><a href="/urunler/" class="block px-4 py-2.5 mt-1 border-t border-slate-100 text-sm text-[#3b66c4] font-semibold hover:bg-blue-50">Tüm ürünler →</a></div></div></div>
 <a href="/hizmetler/" class="text-sm font-semibold text-slate-700 hover:text-[#3b66c4]">Hizmetler</a>
 <a href="/kurumsal/" class="text-sm font-semibold text-slate-700 hover:text-[#3b66c4]">Kurumsal</a>
@@ -65,12 +65,14 @@ details[open] summary i{transform:rotate(180deg)}
 <a href="/#sss" class="text-sm font-semibold text-slate-700 hover:text-[#3b66c4]">SSS</a>
 <a href="/#iletisim" class="text-sm font-semibold text-slate-700 hover:text-[#3b66c4]">İletişim</a>
 </nav>
-<div class="hidden md:flex items-center space-x-3">
+<div class="hidden lg:flex items-center space-x-3">
+<a href="/urunler/ozel-gaz-karisimi/#olusturucu" class="inline-flex items-center whitespace-nowrap px-4 py-2 rounded-lg font-semibold text-sm text-slate-900 bg-amber-400 hover:bg-amber-300 shadow-md"><i class="fa-solid fa-flask-vial mr-2"></i> Karışım Oluştur</a>
 <a href="#teklif" class="inline-flex items-center px-4 py-2 rounded-lg font-semibold text-sm text-white bg-[#3b66c4] hover:bg-blue-700 shadow-md"><i class="fa-solid fa-file-signature mr-2"></i> Fiyat İste</a>
 </div>
-<button id="mobile-menu-btn" type="button" class="md:hidden text-slate-700 p-2" aria-label="Menü"><i class="fa-solid fa-bars text-2xl"></i></button>
+<a href="/urunler/ozel-gaz-karisimi/#olusturucu" class="lg:hidden ml-auto mr-2 inline-flex items-center whitespace-nowrap px-3 py-2 rounded-lg font-semibold text-sm text-slate-900 bg-amber-400"><i class="fa-solid fa-flask-vial mr-2"></i>Karışım Oluştur</a>
+<button id="mobile-menu-btn" type="button" class="lg:hidden text-slate-700 p-2" aria-label="Menü"><i class="fa-solid fa-bars text-2xl"></i></button>
 </div></div>
-<div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-1 text-sm">
+<div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-1 text-sm">
 <div class="py-2"><div class="text-xs font-bold uppercase text-slate-500">Ürünler</div><a href="/urunler/#grup-kalibrasyon" class="block py-2 pl-3">Kalibrasyon ve özel karışım gazları</a><a href="/urunler/#grup-saf" class="block py-2 pl-3">Yüksek saflıktaki gazlar</a><a href="/urunler/#grup-lab" class="block py-2 pl-3">Laboratuvar ve yaşam bilimleri</a><a href="/urunler/#grup-balon" class="block py-2 pl-3">Helyum ve balon gazı</a><a href="/urunler/#grup-tup" class="block py-2 pl-3">Tüpler ve gaz ekipmanları</a><a href="/urunler/" class="block py-2 pl-3 text-[#3b66c4] font-semibold">Tüm ürünler</a></div>
 <a href="/hizmetler/gaz-tesisati/" class="block py-2">Merkezi Gaz Dağıtım Sistemi</a>
 <a href="/hizmetler/gaz-ekipmanlari/" class="block py-2">Gaz Ekipmanları (regülatör, tüp, manifold)</a>
@@ -90,16 +92,20 @@ details[open] summary i{transform:rotate(180deg)}
 <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">Yanıcı Gaz ve Çoklu Gaz Dedektörü Kalibrasyon Gazları</h1>
 <p class="text-slate-200 mt-5 text-base md:text-lg max-w-3xl leading-relaxed">İş güvenliğinde kullanılan taşınabilir ve sabit gaz dedektörleri, alarmın doğru seviyede çalışması için düzenli olarak kalibre edilir ve bump testinden geçirilir. Yanıcı gaz (LEL), toksik gaz ve çoklu gaz dedektörleri için kalibrasyon gazlarını, disposable tüp ve regülatör seçenekleriyle tedarik ediyoruz.</p>
 <div class="mt-8 flex flex-col sm:flex-row gap-3">
-<a href="#olusturucu" class="inline-flex justify-center items-center px-7 py-3.5 rounded-xl font-bold bg-[#3b66c4] hover:bg-blue-600 shadow-lg">Karışımımı oluştur <i class="fa-solid fa-arrow-down ml-2 text-sm"></i></a>
+<a href="/urunler/ozel-gaz-karisimi/?uygulama=dedektor#olusturucu" class="inline-flex justify-center items-center px-7 py-3.5 rounded-xl font-bold bg-[#3b66c4] hover:bg-blue-600 shadow-lg">Karışımımı oluştur <i class="fa-solid fa-arrow-right ml-2 text-sm"></i></a>
 </div>
 </div>
 </section>
 
 <section id="olusturucu" class="py-14 md:py-16 scroll-mt-28">
 <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-<h2 class="text-2xl md:text-3xl font-extrabold text-[#1f4e9c] border-l-4 border-amber-400 pl-4 mb-6">Karışımınızı oluşturun</h2>
-<p class="text-sm text-slate-600 -mt-2 mb-5">"Bileşen ekle" ile listeden istediğiniz kadar gaz seçip oranlarını % veya ppm olarak yazın, denge gazını (azot veya kuru hava) seçin. Bilmediğiniz alanları boş bırakabilirsiniz; karışım fiyat talebinize eklenir.</p>
-<div data-karisim='{&quot;urun&quot;: &quot;Yanıcı gaz / çoklu gaz dedektörü kalibrasyon gazı&quot;, &quot;ornek&quot;: [[&quot;4 gaz: %2,5 CH₄ · 50 ppm CO · 25 ppm H₂S · %18 O₂&quot;, &quot;ch4=2,5%;co=50ppm;h2s=25ppm;o2=18%&quot;], [&quot;%2,5 CH₄ (%50 LEL) · Kuru hava&quot;, &quot;ch4=2,5%;denge=Kuru Hava&quot;], [&quot;%0,85 C₃H₈ (%50 LEL) · Kuru hava&quot;, &quot;c3h8=0,85%;denge=Kuru Hava&quot;]], &quot;tupVars&quot;: &quot;1,6 L (disposable)&quot;, &quot;sik&quot;: [&quot;ch4&quot;, &quot;c3h8&quot;, &quot;co&quot;, &quot;h2s&quot;, &quot;o2&quot;, &quot;h2&quot;]}'><p class="text-sm text-slate-500">Karışım oluşturucu yükleniyor… Çalışmazsa bileşenleri aşağıdaki forma yazabilirsiniz.</p></div>
+<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+<h2 class="text-2xl md:text-3xl font-extrabold text-[#1f4e9c] border-l-4 border-amber-400 pl-4 mb-4">Karışımınızı kendiniz oluşturun</h2>
+<p class="text-sm md:text-base text-slate-600 mb-5">Karışım oluşturucumuzda gazları, oranları ve tüpü siz belirlersiniz; denge gazı oranı kendiliğinden hesaplanır ve karışımınız fiyat talebinize eklenir.</p>
+<div class="text-xs font-bold uppercase text-slate-500 mb-2">Sık istenen karışımlar; tıklayınca hazır gelir, değerleri değiştirebilirsiniz</div>
+<div class="flex flex-wrap gap-2 mb-6"><a href="/urunler/ozel-gaz-karisimi/?uygulama=dedektor&amp;ornek=0#olusturucu" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs md:text-sm font-semibold text-slate-700 hover:border-[#3b66c4] hover:text-[#3b66c4]">4 gaz: %2,5 CH₄ · 50 ppm CO · 25 ppm H₂S · %18 O₂</a><a href="/urunler/ozel-gaz-karisimi/?uygulama=dedektor&amp;ornek=1#olusturucu" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs md:text-sm font-semibold text-slate-700 hover:border-[#3b66c4] hover:text-[#3b66c4]">%2,5 CH₄ (%50 LEL) · Kuru hava</a><a href="/urunler/ozel-gaz-karisimi/?uygulama=dedektor&amp;ornek=2#olusturucu" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs md:text-sm font-semibold text-slate-700 hover:border-[#3b66c4] hover:text-[#3b66c4]">%0,85 C₃H₈ (%50 LEL) · Kuru hava</a></div>
+<div class="flex flex-col sm:flex-row gap-3"><a href="/urunler/ozel-gaz-karisimi/?uygulama=dedektor#olusturucu" class="inline-flex justify-center items-center px-6 py-3 rounded-xl font-bold text-white bg-[#3b66c4] hover:bg-blue-700 shadow-md"><i class="fa-solid fa-flask-vial mr-2"></i> Karışımımı oluştur</a><a href="#teklif" class="inline-flex justify-center items-center px-6 py-3 rounded-xl font-semibold text-[#3b66c4] border border-slate-300 bg-white hover:border-[#3b66c4]">Formla fiyat iste</a></div>
+</div>
 </div>
 </section>
 
@@ -233,7 +239,6 @@ details[open] summary i{transform:rotate(180deg)}
 <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2"><a href="/" class="hover:text-white">Ana Sayfa</a><a href="/#urunler" class="hover:text-white">Ürünler</a><a href="/hizmetler/gaz-tesisati/" class="hover:text-white">Merkezi Gaz Dağıtım Sistemi</a><a href="/hizmetler/gaz-ekipmanlari/" class="hover:text-white">Gaz Ekipmanları</a><a href="/kurumsal/" class="hover:text-white">Kurumsal</a><a href="/rehber/" class="hover:text-white">Rehber</a><a href="/urunler/gaz-katalogu/" class="hover:text-white">Gaz Kataloğu</a><a href="/kvkk/" class="hover:text-white">KVKK</a><a href="/cerez-politikasi/" class="hover:text-white">Çerez Politikası</a><a href="/yasal-uyari/" class="hover:text-white">Yasal Uyarı</a><a href="https://www.linkedin.com/company/vargaz-gaz-sanayi/" target="_blank" rel="noopener" class="hover:text-white">LinkedIn</a><a href="#" data-cerez-ayar class="hover:text-white">Çerez tercihleri</a></div>
 </div></footer>
 
-<script src="/assets/karisim-olusturucu.js?v=20261224a" defer></script>
 <script src="/assets/vargaz-ortak.js" defer></script>
 <script src="/assets/cerez.js" defer></script>
 </body>

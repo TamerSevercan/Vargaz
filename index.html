@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:image" content="https://vargaz.com.tr/logo.png">
-<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/site.css?v=6">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -280,6 +280,8 @@ details[open] summary i{transform:rotate(180deg)}
 <h5 class="text-lg font-bold text-slate-900 mt-8 mb-4 pl-5">Dedektör ve saha</h5>
 <div class="flex flex-wrap justify-center gap-4">
 <a href="/urunler/yanici-gaz-dedektor-kalibrasyon-gazi/" class="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.667rem)] block p-5 rounded-xl bg-white border border-slate-200 shadow-sm hover:border-[#3b66c4] hover:shadow-md transition"><div class="text-lg font-bold text-slate-900 leading-snug">Yanıcı Gaz ve Çoklu Gaz Dedektörü</div><div class="text-sm text-slate-600 mt-2">LEL · 4 gaz karışımı · Bump test</div><div class="text-sm text-[#3b66c4] font-semibold mt-3">Sayfaya git →</div></a>
+<a href="/urunler/4-gaz-kalibrasyon-gazi/" class="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.667rem)] block p-5 rounded-xl bg-white border border-slate-200 shadow-sm hover:border-[#3b66c4] hover:shadow-md transition"><div class="text-lg font-bold text-slate-900 leading-snug">4 Gaz Karışımı</div><div class="text-sm text-slate-600 mt-2">CH₄ · CO · H₂S · O₂ · Dedektör</div><div class="text-sm text-[#3b66c4] font-semibold mt-3">Sayfaya git →</div></a>
+<a href="/urunler/propan-kalibrasyon-gazi/" class="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.667rem)] block p-5 rounded-xl bg-white border border-slate-200 shadow-sm hover:border-[#3b66c4] hover:shadow-md transition"><div class="text-lg font-bold text-slate-900 leading-snug">Propan Kalibrasyon Gazı</div><div class="text-sm text-slate-600 mt-2">TOC / FID · Hava veya azot dengeli</div><div class="text-sm text-[#3b66c4] font-semibold mt-3">Sayfaya git →</div></a>
 <a href="/urunler/h2s-kalibrasyon-gazi/" class="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.667rem)] block p-5 rounded-xl bg-white border border-slate-200 shadow-sm hover:border-[#3b66c4] hover:shadow-md transition"><div class="text-lg font-bold text-slate-900 leading-snug">H₂S Kalibrasyon Gazı</div><div class="text-sm text-slate-600 mt-2">Hidrojen sülfür · 25 / 50 / 60 ppm · Disposable tüp</div><div class="text-sm text-[#3b66c4] font-semibold mt-3">Sayfaya git →</div></a>
 <a href="/urunler/mud-logging-kalibrasyon-gazi/" class="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.667rem)] block p-5 rounded-xl bg-white border border-slate-200 shadow-sm hover:border-[#3b66c4] hover:shadow-md transition"><div class="text-lg font-bold text-slate-900 leading-snug">Mud Logging ve Petrol Sahası Gazları</div><div class="text-sm text-slate-600 mt-2">H₂S · CO₂ · Hidrokarbon · Saha sevkiyatı</div><div class="text-sm text-[#3b66c4] font-semibold mt-3">Sayfaya git →</div></a>
 </div>
@@ -391,7 +393,7 @@ details[open] summary i{transform:rotate(180deg)}
 <p class="text-slate-600 text-sm">Formu doldurun, ekibimiz fiyat ve stok bilgisiyle size dönüş yapsın.</p>
 </div>
 <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-200">
-<form action="https://formspree.io/f/mvkkveyy" method="POST" class="space-y-6">
+<form data-erp-form data-form-adi="teklif_formu" action="https://formspree.io/f/mvkkveyy" method="POST" class="space-y-6">
 <input type="hidden" name="_subject" value="VARGAZ Web Sitesi - Yeni Teklif Talebi">
 <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label for="f_web">Web sitesi</label><input id="f_web" type="text" name="website" tabindex="-1" autocomplete="off"></div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -406,6 +408,8 @@ details[open] summary i{transform:rotate(180deg)}
 <select id="f3" name="Urun" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-[#3b66c4] focus:ring-2 focus:ring-blue-100 outline-none text-sm bg-white">
 <option value="">Ürün veya Gaz Seçiniz</option>
 <option value="Baca Gazi Kalibrasyon Gazi">Baca Gazı / Emisyon Kalibrasyon Gazı</option>
+<option value="Egzoz Gazi Analizoru Kalibrasyon Gazi">Egzoz Gazı Analizörü Kalibrasyon Gazı</option>
+<option value="Gaz Dedektoru Kalibrasyon Gazi">Gaz Dedektörü Kalibrasyon Gazı (LEL, H₂S, 4 gaz)</option>
 <option value="Ozel Karisim Gaz">Özel Karışım Gaz</option>
 <option value="Laboratuvar Gazlari">Laboratuvar / Analitik Gazlar</option>
 <option value="Gida Gazlari">Gıda Tipi Gazlar / MAP</option>
@@ -443,65 +447,7 @@ details[open] summary i{transform:rotate(180deg)}
 <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2"><a href="/urunler/ozel-gaz-karisimi/" class="hover:text-white">Özel Gaz Karışımları</a><a href="/urunler/kalibrasyon-gazi/" class="hover:text-white">Kalibrasyon Gazları</a><a href="/urunler/h2s-kalibrasyon-gazi/" class="hover:text-white">H₂S Kalibrasyon Gazı</a><a href="/urunler/yuksek-saflikta-gazlar/" class="hover:text-white">Yüksek Saflıkta Gazlar</a><a href="/urunler/ivf-inkubator-gazi/" class="hover:text-white">IVF / İnkübatör Gazları</a><a href="/urunler/mud-logging-kalibrasyon-gazi/" class="hover:text-white">Petrol & Gaz / Mud Logging</a><a href="/urunler/laboratuvar-gazlari/" class="hover:text-white">Laboratuvar Gazları</a><a href="/hizmetler/gaz-tesisati/" class="hover:text-white">Merkezi Gaz Dağıtım Sistemi</a><a href="/hizmetler/gaz-ekipmanlari/" class="hover:text-white">Gaz Ekipmanları</a><a href="/kurumsal/" class="hover:text-white">Kurumsal</a><a href="/rehber/" class="hover:text-white">Rehber</a><a href="/urunler/gaz-katalogu/" class="hover:text-white">Gaz Kataloğu</a><a href="/kvkk/" class="hover:text-white">KVKK</a><a href="/cerez-politikasi/" class="hover:text-white">Çerez Politikası</a><a href="/yasal-uyari/" class="hover:text-white">Yasal Uyarı</a><a href="https://www.linkedin.com/company/vargaz-gaz-sanayi/" target="_blank" rel="noopener" class="hover:text-white">LinkedIn</a><a href="#" data-cerez-ayar class="hover:text-white">Çerez tercihleri</a><a href="#sektorler" class="hover:text-white">Sektörler</a><a href="#kalibrasyon" class="hover:text-white">Kalibrasyon Gazları</a><a href="#sss" class="hover:text-white">SSS</a><a href="#iletisim" class="hover:text-white">İletişim</a></div>
 </div></footer>
 
-<script>
-const btn=document.getElementById('mobile-menu-btn'),menu=document.getElementById('mobile-menu');
-btn.addEventListener('click',()=>menu.classList.toggle('hidden'));
-menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.add('hidden')));
-</script>
-<!-- GA4: teklif talebi ve iletişim tıklamalarını say -->
-<script>
-(function(){
-  function ev(name, params){ if (typeof gtag === 'function') gtag('event', name, Object.assign({transport_type:'beacon'}, params||{})); }
-  document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('a[href]');
-    if (!a) return;
-    var href = a.getAttribute('href') || '';
-    if (href.indexOf('wa.me') !== -1) ev('whatsapp_tikla', {link_url: href.split('?')[0]});
-    else if (href.indexOf('tel:') === 0) ev('telefon_tikla');
-    else if (href.indexOf('mailto:') === 0) ev('eposta_tikla');
-  });
-  var f = document.querySelector('form[action*="formspree"]');
-  if (f) f.addEventListener('submit', function(){
-    var u = f.querySelector('[name="Urun"]');
-    ev('generate_lead', {form_name: 'teklif_formu', urun: u ? u.value : ''});
-  });
-})();
-</script>
-<!-- Teklif formu → VARGAZ ERP (Apps Script). Hata olursa Formspree'ye düşer. -->
-<script>
-(function(){
-  var ERP_URL = 'https://script.google.com/macros/s/AKfycbxOGGNuVOEOHBZZl6B9TNeqKVUhz0oEFE03zsk8HRd0IwngLHS2SqniTcOAgoLQWLDzXA/exec';
-  // Ziyaretin ilk geldiği kaynağı (reklam, Google, LinkedIn...) oturum boyunca sakla
-  var ilk = {};
-  try {
-    ilk = JSON.parse(sessionStorage.getItem('vg_kaynak') || 'null');
-    if (!ilk) {
-      var q = new URLSearchParams(location.search);
-      ilk = { referrer: document.referrer || '', gclid: q.get('gclid') || '', utm_source: q.get('utm_source') || '',
-              kampanya: [q.get('utm_medium'), q.get('utm_campaign'), q.get('utm_term')].filter(Boolean).join(' / ') };
-      sessionStorage.setItem('vg_kaynak', JSON.stringify(ilk));
-    }
-  } catch (err) { ilk = { referrer: document.referrer || '' }; }
-
-  var f = document.querySelector('form[action*="formspree"]');
-  if (!f || !window.fetch) return;
-  f.addEventListener('submit', function(e){
-    e.preventDefault();
-    var btn = f.querySelector('button[type="submit"]');
-    if (btn) { btn.disabled = true; btn.style.opacity = '0.6'; }
-    var data = new URLSearchParams(new FormData(f));
-    Object.keys(ilk || {}).forEach(function(k){ data.set(k, ilk[k] || ''); });
-    data.set('sayfa', location.href.split('#')[0]);
-    fetch(ERP_URL, { method: 'POST', mode: 'no-cors', body: data })
-      .then(function(){
-        f.classList.add('hidden');
-        var t = document.getElementById('talep-tesekkur');
-        if (t) { t.classList.remove('hidden'); t.scrollIntoView({behavior:'smooth', block:'center'}); }
-      })
-      .catch(function(){ f.submit(); }); // bağlantı sorunu: eski yol (Formspree e-postası)
-  });
-})();
-</script>
+<script src="/assets/vargaz-ortak.js?v=20261230" defer></script>
 <script src="/assets/cerez.js" defer></script>
 </body>
 </html>

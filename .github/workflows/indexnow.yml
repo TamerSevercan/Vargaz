@@ -1,0 +1,48 @@
+# Yayına giren sayfaları IndexNow ile Bing'e bildirir.
+# Elle çalıştırıldığında site haritasındaki bütün sayfaları bildirir.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['**.html']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: indexnow
+jobs:
+  bildir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SITE: https://vargaz.com.tr
+      KEY: eee4f338032c82309a1a9261b2c09565
+      BEFORE: ${{ github.event.before }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Sayfaları seç ve bildir
+        run: |
+          set -euo pipefail
+          grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's/<[^>]*>//g' | sort -u > tum.txt
+          if [ "$GITHUB_EVENT_NAME" = push ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            git diff --name-only "$BEFORE" "$GITHUB_SHA" -- '*index.html' \
+              | sed "s#index.html\$##; s#^#$SITE/#" | sort -u > degisen.txt
+            comm -12 tum.txt degisen.txt > urls.txt
+            # GitHub Pages yeni sürümü yayınlayana kadar bekle
+            sleep 180
+          else
+            cp tum.txt urls.txt
+          fi
+          if [ ! -s urls.txt ]; then echo "Bildirilecek sayfa yok"; exit 0; fi
+          for i in $(seq 1 20); do
+            [ "$(curl -fsS "$SITE/$KEY.txt" || true)" = "$KEY" ] && break
+            sleep 15
+          done
+          jq -Rn --arg k "$KEY" '{host:"vargaz.com.tr", key:$k, urlList:[inputs]}' urls.txt > istek.json
+          cat urls.txt
+          kod=$(curl -sS -o yanit.txt -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' \
+            --data @istek.json https://api.indexnow.org/indexnow)
+          echo "Yanıt: $kod"; cat yanit.txt
+          [ "$kod" = 200 ] || [ "$kod" = 202 ]
